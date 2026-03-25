@@ -1,8 +1,14 @@
-export default function ThemedButton() {
-  const theme = 'light'
+import type { ThemeType } from "../types"
+
+export interface ThemedButtonProps {
+  theme?: ThemeType;
+  toggleTheme: (e: React.MouseEvent) => void;
+}
+
+export default function ThemedButton({theme, toggleTheme}: ThemedButtonProps) {
   return (
     <>
-      <button className="btn light">{theme}</button>
+      <button className={`btn ${theme}`} onClick={toggleTheme}>{theme}</button>
     </>
   )
 }
